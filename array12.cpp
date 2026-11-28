@@ -1,25 +1,22 @@
+// not an optimal way by set 
 #include <iostream>
+#include <set>
+using namespace std;
 
 int main() {
-    int arr[] = {3, 1, 2, 3, 2, 1, 4};
+    int arr[] = {1, 2, 2, 3, 4, 4, 5, 1, 6};
     int n = sizeof(arr) / sizeof(arr[0]);
 
-    int write = 0;                      // position to write next unique element
+    set<int> s;
     for (int i = 0; i < n; i++) {
-        bool duplicate = false;
-        for (int j = 0; j < write; j++) {   // check against already-kept elements
-            if (arr[j] == arr[i]) {
-                duplicate = true;
-                break;
-            }
-        }
-        if (!duplicate) {
-            arr[write] = arr[i];        // keep it
-            write++;
-        }
+        s.insert(arr[i]);    
     }
-    n = write;                          // new logical size
 
-    for (int i = 0; i < n; i++)
-        std::cout << arr[i] << " ";     // 3 1 2 4
+    // Sorted unique elements
+    cout << "After removing duplicates: ";
+    for (int x : s) {
+        cout << x << " ";
+    }
+    // Output: 1 2 3 4 5 6
+    return 0;
 }
